@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# Simulate zip -v output (version on second line)
+if [[ "$1" == "-v" ]]; then
+    echo "Copyright (c) 1990-2008 Info-ZIP - Type 'zip -L' for software license."
+    echo "This is Zip ${ZIP_VERSION:-3.0} (July 11th 2008), by Info-ZIP."
+else
+  echo "$* is not implemented in mocks/zip"
+fi

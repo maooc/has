@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Mock command that exists but returns non-parseable version output
+# Used to test the case where command exists but version extraction fails
+if [[ "$1" == "--version" ]]; then
+    echo "This is not a version string"
+    exit 0
+else
+  echo "$* is not implemented in mocks/broken-version"
+fi

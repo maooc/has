@@ -10,7 +10,7 @@ checkmark='✓'
 ## We need to create a new directory so that .hasrc file in the root does not get read by the `has` instance under test
 setup() {
   export PATH="$BATS_TEST_DIRNAME/mocks:$PATH"
-  export HAS_TMPDIR="${BATS_TMPDIR}/tmp-for-test"
+  export HAS_TMPDIR="${BATS_TMPDIR}/tmp-for-test-mocks"
   mkdir -p "${HAS_TMPDIR}"
   cp -f "${BATS_TEST_DIRNAME}"/../../has "${HAS_TMPDIR}"
   cd "${HAS_TMPDIR}" || return
