@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Mock for a command that exists but has no version output
+# This simulates a command that returns exit code 0 but no parseable version
+if [[ "$1" == "--version" ]]; then
+    echo "This is a custom tool with no standard version format"
+    exit 0
+else
+    echo "$* is not implemented in mocks/cmd_no_version"
+fi
