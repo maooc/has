@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Mock hub command that simulates multi-line version output
+# (hub version on second line like real hub command)
+if [[ "$1" == "--version" ]]; then
+    echo "git version 2.39.5"
+    echo "hub version ${HUB_VERSION:-2.14.2}"
+else
+    echo "hub $* is not implemented in mock"
+fi

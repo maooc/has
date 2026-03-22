@@ -44,7 +44,7 @@ readonly FAIL="${txtbold}${txtred}${fancyx}${txtreset}"
 COLOR_AUTO="auto"
 COLOR_NEVER="never"
 COLOR_ALWAYS="always"
-COLOR_OPTS=("${COLOR_AUTO} ${COLOR_NEVER} ${COLOR_ALWAYS}")
+COLOR_OPTS=("${COLOR_AUTO}" "${COLOR_NEVER}" "${COLOR_ALWAYS}")
 COLOR="${COLOR_AUTO}"
 COLOR_PREFIX="--color"
 
@@ -79,9 +79,19 @@ _print_version() {
 # function to parse color option
 _set_color() {
   local found=0;
-  for opt in "${COLOR_OPTS[@]}"; do
-    [ "${1}" == "${COLOR_PREFIX}-${opt}" ] && COLOR="${opt}" && found=1 && break
-  done
+  local optarg=""
+  # Support both --color=value and --color-value formats
+  if [[ "${1}" == "${COLOR_PREFIX}="* ]]; then
+    optarg="${1#${COLOR_PREFIX}=}"
+    for opt in "${COLOR_OPTS[@]}"; do
+      [ "${optarg}" == "${opt}" ] && COLOR="${opt}" && found=1 && break
+    done
+  elif [[ "${1}" == "${COLOR_PREFIX}-"* ]]; then
+    optarg="${1#${COLOR_PREFIX}-}"
+    for opt in "${COLOR_OPTS[@]}"; do
+      [ "${optarg}" == "${opt}" ] && COLOR="${opt}" && found=1 && break
+    done
+  fi
   [ ${found} -eq 1 ] || >&2 echo "Error: wrong flag ${1}"
 }
 
@@ -374,6 +384,8 @@ while getopts ":qhv-" OPTION; do
       optind=$OPTIND
     fi
     eval OPTION="\$$optind"
+    # Save original option before splitting
+    ORIGINAL_OPTION="${OPTION}"
     OPTARG=$(echo "$OPTION" | cut -d'=' -f2)
     OPTION=$(echo "$OPTION" | cut -d'=' -f1)
     case $OPTION in
@@ -386,7 +398,7 @@ while getopts ":qhv-" OPTION; do
       exit 0
       ;;
     ${COLOR_PREFIX}*)
-      _set_color "${OPTION}"
+      _set_color "${ORIGINAL_OPTION}"
       ;;
     *)
       printf '%s: unrecognized option '%s'\n' "${BINARY_NAME}" "${OPTARG}"
