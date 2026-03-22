@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# Mock zip command that simulates multi-line version output
+# (real zip -v puts copyright info first, version details on second line)
+if [[ "$1" == "-v" ]]; then
+    echo "Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license."
+    echo "This is zip ${ZIP_VERSION:-3.0} (July 5th 2008), by Info-ZIP."
+    echo "Type 'zip -h' for help on using zip."
+else
+    echo "zip $* is not implemented in mock"
+fi
