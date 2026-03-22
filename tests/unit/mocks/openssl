@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+# Simulate openssl version output with letter suffix (e.g., "1.1.1j")
+if [[ "$1" == "version" ]]; then
+    echo "OpenSSL ${OPENSSL_VERSION:-1.1.1j}  8 Sep 2021"
+else
+  echo "$* is not implemented in mocks/openssl"
+fi

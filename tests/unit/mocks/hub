@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# Simulate hub --version output (version on second line)
+if [[ "$1" == "--version" ]]; then
+    echo "git version 2.39.5"
+    echo "hub version ${HUB_VERSION:-2.14.2}"
+else
+  echo "$* is not implemented in mocks/hub"
+fi

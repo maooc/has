@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+# Simulate ssh -V output to stderr (OpenSSH outputs version to stderr)
+if [[ "$1" == "-V" ]]; then
+    echo "OpenSSH_${SSH_VERSION:-9.0p1}, OpenSSL 3.0.2 15 Mar 2022" >&2
+else
+  echo "$* is not implemented in mocks/ssh"
+fi
