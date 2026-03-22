@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# Mock for ssh command (OpenSSH)
+# Note: ssh -V outputs to stderr
+if [[ "$1" == "-V" ]]; then
+    echo "OpenSSH_${SSH_VERSION:-8.4p1} Ubuntu-5ubuntu1.1, OpenSSL 1.1.1f  31 Mar 2020" >&2
+else
+    echo "$* is not implemented in mocks/ssh" >&2
+fi

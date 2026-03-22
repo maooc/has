@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+# Mock for openssl command
+if [[ "$1" == "version" ]]; then
+    echo "OpenSSL ${OPENSSL_VERSION:-1.1.1k}  25 Mar 2021"
+else
+    echo "$* is not implemented in mocks/openssl"
+fi

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Mock for a command that returns non-zero exit code but exists
+# Simulates a command that exists but fails during version check
+if [[ "$1" == "--version" ]]; then
+    echo "Error: unable to get version" >&2
+    exit 1
+else
+    echo "$* is not implemented in mocks/cmd_version_fails"
+fi
